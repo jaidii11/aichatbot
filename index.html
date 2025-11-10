@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot</title>
+  
+  <style>
+    /* Reset defaults */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e2f; /* classy dark slate */
+      color: #e0e0e0; /* soft light text */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #2c2c3e, #3a3a4f);
+      color: #f0f0f0;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      border-bottom: 1px solid #444;
+      animation: headerFade 2s ease forwards;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      text-align: center;
+      animation: mainFade 2s ease forwards;
+    }
+
+    main h2 {
+      font-size: 2rem;
+      color: #80d0ff; /* soft classy blue accent */
+      margin-bottom: 1rem;
+      animation: slideInTop 1.5s ease forwards;
+    }
+
+    main p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      max-width: 700px;
+      line-height: 1.6;
+      color: #d0d0d0;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    main p em {
+      color: #a0e0ff;
+      font-style: normal;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c2c3e;
+      color: #c0c0c0;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+      border-top: 1px solid #444;
+    }
+
+    /* Animations */
+    @keyframes headerFade {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes mainFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes slideInTop {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInText {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hover effect on main text */
+    main p:hover {
+      color: #80d0ff;
+      transition: color 0.5s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      header {
+        font-size: 1.5rem;
+        padding: 1.5rem 1rem;
+      }
+
+      main {
+        padding: 2rem 1rem;
+      }
+
+      main h2 {
+        font-size: 1.5rem;
+      }
+
+      main p {
+        font-size: 1rem;
+        padding: 0 0.5rem;
+      }
+
+      footer {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+
+  <script>
+    (function(){
+      if(!window.chatbase||window.chatbase("getState")!=="initialized"){
+        window.chatbase=(...arguments)=>{
+          if(!window.chatbase.q){window.chatbase.q=[]}
+          window.chatbase.q.push(arguments)
+        };
+        window.chatbase=new Proxy(window.chatbase,{
+          get(target,prop){
+            if(prop==="q"){return target.q}
+            return(...args)=>target(prop,...args)
+          }
+        })
+      }
+      const onLoad=function(){
+        const script=document.createElement("script");
+        script.src="https://www.chatbase.co/embed.min.js";
+        script.id="G_efOJQTnFrkbyb4IdJsl";
+        script.domain="www.chatbase.co";
+        document.body.appendChild(script)
+      };
+      if(document.readyState==="complete"){onLoad()}
+      else{window.addEventListener("load",onLoad)}
+    })();
+  </script>
+</head>
+
+<body>
+  <header>
+    Sand Dash Project Chatbot
+  </header>
+
+  <main>
+    <h2>Welcome!</h2>
+    <p>
+      This chatbot is trained on the <strong>Sand Dash Final Report</strong>.<br />
+      You can ask anything about materials, design, fabrication, testing, or results.
+    </p>
+    <p><em>Example: “Why didn’t the water spill in the test?”</em></p>
+  </main>
+
+  <footer>
+    © 2025 Sand Dash Engineering Team
+  </footer>
+</body>
+</html>
